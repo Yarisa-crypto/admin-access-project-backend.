@@ -1,0 +1,56 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+      <div class="block-header">
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+    }
+
+    <div class="row clearfix">
+      <div class="col-lg-8 col-md-10">
+        <div class="card">
+          <div class="header">
+            <h2>{{ esEdicion ? 'Modificar datos del proyecto' : 'Datos del nuevo proyecto' }}</h2>
+          </div>
+          <div class="body">
+            @if (cargando) {
+              <div class="d-flex justify-content-center py-4">
+                <mat-spinner diameter="40"></mat-spinner>
+              </div>
+            } @else {
+              <form [formGroup]="formulario" (ngSubmit)="guardar()">
+                <mat-form-field class="w-100 mb-2" appearance="outline">
+                  <mat-label>Nombre del proyecto</mat-label>
+                  <input matInput formControlName="nombre" maxlength="100">
+                  <mat-hint align="end">{{ formulario.value.nombre?.length || 0 }}/100</mat-hint>
+                  @if (formulario.get('nombre')?.hasError('required')) {
+                    <mat-error>El nombre es obligatorio</mat-error>
+                  }
+                </mat-form-field>
+
+                <mat-form-field class="w-100 mb-2" appearance="outline">
+                  <mat-label>Descripción</mat-label>
+                  <textarea matInput formControlName="descripcion" rows="4" maxlength="255"></textarea>
+                  <mat-hint align="end">{{ formulario.value.descripcion?.length || 0 }}/255</mat-hint>
+                  @if (formulario.get('descripcion')?.hasError('required')) {
+                    <mat-error>La descripción es obligatoria</mat-error>
+                  }
+                </mat-form-field>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                  <button mat-stroked-button type="button" (click)="cancelar()">
+                    <mat-icon>arrow_back</mat-icon> Cancelar
+                  </button>
+                  <button mat-flat-button class="bg-cyan" type="submit" [disabled]="guardando">
+                    <mat-icon>save</mat-icon> {{ esEdicion ? 'Guardar cambios' : 'Crear proyecto' }}
+                  </button>
+                </div>
+              </form>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<section class="content">
+  <div class="content-block">
+    <div class="row clearfix">
+      <div class="col-lg-8 col-md-12">
+        <div class="card bienvenida">
+          <div class="body d-flex align-items-center gap-4">
+            <div class="avatar">{{ nombre.charAt(0) }}</div>
+            <div class="flex-grow-1">
+              <p class="saludo mb-1">Bienvenido(a),</p>
+              <h2 class="mb-1">{{ nombre }}</h2>
+              <p class="text-muted mb-2">{{ email }}</p>
+              <span class="etiqueta-rol" [class.rol-admin]="esAdmin">
+                <mat-icon>{{ esAdmin ? 'admin_panel_settings' : 'person' }}</mat-icon>
+                Rol: {{ rol }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-12">
+        <div class="card resumen">
+          <div class="body text-center">
+            <mat-icon class="icono-resumen">folder_open</mat-icon>
+            <h1 class="mb-0">{{ totalProyectos ?? '…' }}</h1>
+            <p class="text-muted">{{ esAdmin ? 'proyectos que administras' : 'proyectos en los que participas' }}</p>
+            <button mat-flat-button class="bg-cyan" routerLink="/page/projects">
+              {{ esAdmin ? 'Gestionar proyectos' : 'Ver mis proyectos' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

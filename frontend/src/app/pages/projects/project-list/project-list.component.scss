@@ -1,0 +1,23 @@
+.celda-descripcion {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contador {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #e0f7fa;
+  color: #00838f;
+  font-weight: 600;
+  text-align: center;
+}
+
+.no-data-message {
+  padding: 24px;
+  text-align: center;
+  color: #888;
+}

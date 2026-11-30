@@ -1,0 +1,108 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+      <div class="block-header">
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+    }
+
+    <div class="row clearfix">
+      <div class="card col-md-12">
+        <div class="body">
+          <div class="materialTableHeader">
+            <div class="left">
+              <ul class="header-buttons-left ms-0">
+                <li class="tbl-title">
+                  <h2>{{ esAdmin ? 'Lista de proyectos' : 'Proyectos asignados' }}</h2>
+                </li>
+              </ul>
+            </div>
+            @if (esAdmin) {
+              <div class="right">
+                <ul class="tbl-export-btn">
+                  <li>
+                    <button mat-flat-button class="bg-cyan" routerLink="/page/projects/new">
+                      <mat-icon>add</mat-icon> Nuevo proyecto
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            }
+          </div>
+
+          <mat-form-field class="w-100 mt-3" appearance="outline">
+            <mat-label>Buscar por nombre o descripción</mat-label>
+            <input matInput (keyup)="buscar($event)">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <div class="table-responsive">
+            @if (cargando) {
+              <div class="d-flex justify-content-center py-4">
+                <mat-spinner diameter="40"></mat-spinner>
+              </div>
+            }
+
+            <table mat-table [dataSource]="dataSource" class="w-100">
+              <ng-container matColumnDef="nombre">
+                <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                <td mat-cell *matCellDef="let p"> <b>{{ p.nombre }}</b> </td>
+              </ng-container>
+
+              <ng-container matColumnDef="descripcion">
+                <th mat-header-cell *matHeaderCellDef> Descripción </th>
+                <td mat-cell *matCellDef="let p" class="celda-descripcion"> {{ p.descripcion }} </td>
+              </ng-container>
+
+              <ng-container matColumnDef="fecha">
+                <th mat-header-cell *matHeaderCellDef> Creado </th>
+                <td mat-cell *matCellDef="let p"> {{ p.fecha_creacion | date: 'dd/MM/yyyy' }} </td>
+              </ng-container>
+
+              <ng-container matColumnDef="asignados">
+                <th mat-header-cell *matHeaderCellDef> Asignados </th>
+                <td mat-cell *matCellDef="let p">
+                  <span class="contador">{{ p.usuarios?.length || 0 }}</span>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="administrador">
+                <th mat-header-cell *matHeaderCellDef> Administrador </th>
+                <td mat-cell *matCellDef="let p"> {{ p.administrador?.nombre }} </td>
+              </ng-container>
+
+              <ng-container matColumnDef="acciones">
+                <th mat-header-cell *matHeaderCellDef class="text-end"> Acciones </th>
+                <td mat-cell *matCellDef="let p" class="text-end text-nowrap">
+                  <button mat-icon-button matTooltip="Ver detalle" (click)="verDetalle(p)">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  @if (esAdmin) {
+                    <button mat-icon-button matTooltip="Editar" (click)="editar(p)">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button matTooltip="Eliminar" (click)="eliminar(p)">
+                      <mat-icon class="text-danger">delete</mat-icon>
+                    </button>
+                  }
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+              <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+            </table>
+
+            @if (!cargando && dataSource.filteredData.length === 0) {
+              <div class="no-data-message">
+                {{ esAdmin ? 'Todavía no hay proyectos. Crea el primero.' : 'No estás asignado a ningún proyecto.' }}
+              </div>
+            }
+
+            <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

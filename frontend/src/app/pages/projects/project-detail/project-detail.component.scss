@@ -1,0 +1,50 @@
+.titulo-proyecto {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.descripcion {
+  color: #555;
+  white-space: pre-line;
+}
+
+.datos {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 20px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    color: #444;
+  }
+
+  mat-icon {
+    color: #00acc1;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.inicial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #00acc1;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.no-data-message {
+  padding: 24px;
+  text-align: center;
+  color: #888;
+}
