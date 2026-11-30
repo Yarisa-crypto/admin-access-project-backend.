@@ -4,6 +4,11 @@ const User = require('../models/user.model');
 const UserProject = require('../models/userProject.model');
 const ROLES = require('../utils/constants');
 
+const projectAssociations = [
+    { model: User, as: 'administrador', attributes: ['id', 'nombre', 'email'] },
+    { model: User, as: 'usuarios', attributes: ['id', 'nombre', 'email'], through: { attributes: [] } }
+];
+
 exports.createProject = async (data) => {
     try {
         const { nombre, descripcion, administrador_id } = data;
@@ -40,7 +45,7 @@ exports.createProject = async (data) => {
 
 exports.getAllProjects = async () => {
     try {
-        return await Project.findAll();
+        return await Project.findAll({ include: projectAssociations });
     } catch (error) {
         throw new Error(`Error al obtener los proyectos: ${error.message}`);
     }
@@ -60,7 +65,8 @@ exports.getProjectsByUserId = async (userId) => {
                     { administrador_id: userId },
                     { id: { [Op.in]: ids } }
                 ]
-            }
+            },
+            include: projectAssociations
         });
     } catch (error) {
         throw new Error(`Error al obtener los proyectos del usuario: ${error.message}`);
@@ -135,7 +141,7 @@ exports.updateProject = async (data) => {
     try {
         const { id, nombre, descripcion, admin_from_token } = data;
  
-        const project = await Project.findByPk(id);
+        const project = await Project.findByPk(id, { include: projectAssociations });
         if (!project) {
             throw new Error('Proyecto no encontrado');
         }
