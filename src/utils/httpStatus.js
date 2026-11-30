@@ -1,5 +1,3 @@
-// Elige el código HTTP según el mensaje de error que lanzan los servicios,
-// para no responder 500 cuando el problema es de la petición.
 const statusDeError = (error) => {
     const mensaje = (error.message || '').toLowerCase();
 
