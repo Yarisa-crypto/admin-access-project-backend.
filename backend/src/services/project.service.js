@@ -43,9 +43,12 @@ exports.createProject = async (data) => {
     }
 };
 
-exports.getAllProjects = async () => {
+exports.getAllProjects = async (administrador_id) => {
     try {
-        return await Project.findAll({ include: projectAssociations });
+        return await Project.findAll({
+            where: { administrador_id },
+            include: projectAssociations
+        });
     } catch (error) {
         throw new Error(`Error al obtener los proyectos: ${error.message}`);
     }
@@ -76,6 +79,10 @@ exports.getProjectsByUserId = async (userId) => {
 exports.assignUsersToProject = async (data) => {
     try {
         const { proyecto_id, usuarios_ids, admin_from_token } = data;
+
+        if (!proyecto_id || !Array.isArray(usuarios_ids) || usuarios_ids.length === 0) {
+             throw new Error('El proyecto y la lista de usuarios son obligatorios');
+}
  
         const project = await Project.findByPk(proyecto_id);
         if (!project) {
@@ -180,20 +187,20 @@ exports.deleteProject = async (id, admin_from_token) => {
 
 exports.getProjectById = async (id, userId) => {
     try {
-        const project = await Project.findByPk(id);
+        const project = await Project.findByPk(id, { include: projectAssociations });
         if (!project) {
             throw new Error('Proyecto no encontrado');
         }
- 
+
         const esAdmin = project.administrador_id === userId;
         const esParticipante = await UserProject.findOne({
             where: { usuario_id: userId, proyecto_id: id }
         });
- 
+
         if (!esAdmin && !esParticipante) {
             throw new Error('Acceso denegado, no perteneces a este proyecto');
         }
- 
+
         return project;
     } catch (error) {
         throw new Error(`Error al obtener proyecto: ${error.message}`);
