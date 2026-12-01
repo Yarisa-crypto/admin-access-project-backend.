@@ -5,7 +5,7 @@ import { Project, ProjectPayload } from '@shared/models/project.model';
 import { Observable } from 'rxjs';
 
 // Todas las peticiones del módulo de proyectos.
-// El token lo agrega el JwtInterceptor de la plantilla.
+
 @Injectable({
   providedIn: 'root'
 })
